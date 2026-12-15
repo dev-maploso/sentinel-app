@@ -16,6 +16,7 @@ export interface RegistrasiItem {
   nim: string;
   name: string;
   nik?: string | null;
+  nisn?: string | null;
   kamar: Kamar | null;
   kelas: Kelas | null;
 }

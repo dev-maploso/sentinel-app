@@ -154,16 +154,21 @@ export default function KelasPage() {
         getAllKelasRegistrasi(),
         MahasantriService.all(),
       ]);
-      const nikByNim = new Map(
-        allMahasantri.map((mahasantri) => [mahasantri.nim, mahasantri.nik]),
+      const mahasantriByNim = new Map(
+        allMahasantri.map((mahasantri) => [mahasantri.nim, mahasantri]),
       );
-      const registrationsWithNik = allRegistrations.map((registration) => ({
-        ...registration,
-        nik: nikByNim.get(registration.nim) ?? null,
-      }));
+      const registrationsWithIdentity = allRegistrations.map((registration) => {
+        const mahasantri = mahasantriByNim.get(registration.nim);
+
+        return {
+          ...registration,
+          nik: mahasantri?.nik ?? null,
+          nisn: mahasantri?.nisn ?? null,
+        };
+      });
       const filename = `kelas-${new Date().toISOString().split("T")[0]}.xlsx`;
 
-      exportKelasToExcel(registrationsWithNik, filename);
+      exportKelasToExcel(registrationsWithIdentity, filename);
     } catch (error) {
       console.error(error);
       showToast("Gagal mengekspor data kelas.");

@@ -23,6 +23,7 @@ const defaultColumns: ExportColumn[] = [
   { key: "tempat_lahir", label: "Tempat Lahir" },
   { key: "tanggal_lahir", label: "Tanggal Lahir" },
   { key: "nik", label: "NIK" },
+  { key: "nisn", label: "NISN" },
   { key: "pondok", label: "Pondok" },
   { key: "komplek", label: "Komplek" },
   { key: "kamar", label: "Kamar" },
@@ -138,6 +139,7 @@ export function exportMahasantriWithExtendedColumns(
       label: "Tanggal Lahir",
     },
     { key: "nik", label: "NIK" },
+    { key: "nisn", label: "NISN" },
   ];
 
   const extraColumns: Record<
@@ -235,6 +237,7 @@ export function exportKelasToExcel(
       Nama: row.name,
       Kelas: row.kelas?.nama_kelas ?? "-",
       NIK: row.nik ?? "-",
+      NISN: row.nisn ?? "-",
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(excelData);
@@ -242,6 +245,7 @@ export function exportKelasToExcel(
     worksheet["!cols"] = [
       { wch: 18 },
       { wch: 30 },
+      { wch: 20 },
       { wch: 20 },
       { wch: 20 },
     ];
